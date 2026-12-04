@@ -3,7 +3,7 @@ M={'happy':'yay','sad':'sorry','tired':'rest','anxious':'breathe','angry':'vent'
 W=lambda s:re.findall(r'[^\W_]+',s)
 N=lambda s:[w for w in W(s)if w!='I'and w[0].isupper()]
 L=lambda s:[w.lower()for w in W(s)]
-p=sorted(glob.glob('/input/*.in'))[0]
+p=glob.glob('/input/*.in')[0]
 c=json.loads(open(p,'rb').read())
 n,m,H,g=c['name'],c['mood'],c['history'],c['message']
 S={w.lower()for w in W(g)if len(w)>2}
@@ -13,7 +13,7 @@ B=[l for l in U if any(len(w)>2 and w.lower()in S for w in W(l))]
 R=[]
 [R.append(x)for l in B for x in N(l)if x not in R]
 r=n+', '+M[m]+'!'
-if R:r+=' '+' and '.join(R)
+if R:r+=' '+' '.join(R)
 r+=' tell me more about it.'
 if C and L(r)==L(C[-1]):r+=' again'
 E=[]
